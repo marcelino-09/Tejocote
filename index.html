@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejocote | Raíces de México</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --verde: #245b36;
+    --verde-claro: #75a84a;
+    --naranja: #ed8b24;
+    --amarillo: #ffd66b;
+    --crema: #fff8e9;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: var(--crema);
+    color: #34432f;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(120deg, #174b2c, #619744);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd66b;
+}
+
+.hero {
+    min-height: 560px;
+    background:
+    linear-gradient(rgba(12,40,19,.62),rgba(12,40,19,.65)),
+    url('https://www.treesandshrubsonline.org/site/assets/files/5091/crataegus-mexicana.jpg')
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: aparecer 1.5s ease;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 75px);
+    color: #ffcf65;
+    text-shadow: 2px 3px 8px #222;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 15px 0 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--naranja);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #bd6416;
+    transform: scale(1.06);
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 34px;
+    color: var(--verde);
+    margin-bottom: 35px;
+}
+
+.titulo::after {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 5px;
+    background: var(--naranja);
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000015;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 12px 25px #00000020;
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card h3 {
+    color: #39723e;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    background: #e9f1df;
+}
+
+.dato {
+    background: #fff0cf;
+    border-left: 6px solid var(--naranja);
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 850px;
+    border-radius: 12px;
+}
+
+.taxonomia {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.taxonomia p {
+    padding: 9px;
+    border-bottom: 1px solid #eee;
+}
+
+.taxonomia strong {
+    color: var(--verde);
+}
+
+.usos {
+    background: #edf4e7;
+}
+
+.tónico {
+    background: linear-gradient(135deg,#214d30,#739b4c);
+    color: white;
+    text-align: center;
+}
+
+.producto {
+    max-width: 850px;
+    margin: auto;
+    background: #fff8e9;
+    color: #35432f;
+    border-radius: 25px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 18px;
+}
+
+.etiqueta {
+    background: #fff;
+    border: 3px solid #d88b31;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.etiqueta h3 {
+    color: #39723e;
+    font-size: 27px;
+}
+
+.etiqueta small {
+    color: #9b641f;
+    font-weight: bold;
+}
+
+.sabias {
+    background: #ffedbd;
+    text-align: center;
+}
+
+.sabias .dato {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 35px;
+    font-size: 20px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: .4s;
+}
+
+.galeria img:hover {
+    transform: scale(1.04);
+}
+
+footer {
+    background: #173d26;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer a {
+    color: #ffce69;
+}
+
+.animado {
+    animation: flotar 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        font-size: 13px;
+        margin: 5px;
+    }
+
+    .producto {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌿 RAÍCES DE MÉXICO</div>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#descripcion">Descripción</a>
+        <a href="#taxonomia">Taxonomía</a>
+        <a href="#usos">Usos</a>
+        <a href="#tonico">Tónico</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<div class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>EL TEJOCOTE</h1>
+        <p>Una pequeña fruta con grandes raíces en la tradición mexicana.</p>
+        <p><i>Crataegus mexicana</i></p>
+        <a href="#descripcion" class="btn">Conoce esta maravillosa planta</a>
+    </div>
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<section>
+    <h2 class="titulo">🌱 Conoce el tejocote</h2>
+    <p class="intro">
+        El tejocote es un árbol frutal originario de México,
+        conocido por sus pequeños frutos amarillos y anaranjados.
+        Forma parte de nuestras tradiciones, especialmente
+        durante las celebraciones de Día de Muertos y Navidad.
+        Además de ser utilizado en la alimentación, tiene
+        importancia cultural, ornamental y en la herbolaria tradicional.
+    </p>
+</section>
+
+<!-- DESCRIPCIÓN -->
+
+<section class="descripcion" id="descripcion">
+    <h2 class="titulo">🍊 Descripción y características técnicas</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://www.vloet-permafruit.com/web/image/product.template/288/image_1920?unique=8e7b9b4" alt="Frutos de tejocote">
+            <div class="card-content">
+                <h3>🍊 Fruto</h3>
+                <p>Es pequeño, redondeado y carnoso. Su color puede
+                ser amarillo o anaranjado y mide aproximadamente
+                entre 2 y 3 centímetros.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://kyw-public-weed-images.s3.amazonaws.com/2022/4/11853_Crataegus%20mexicana_13.jpg" alt="Flores del tejocote">
+            <div class="card-content">
+                <h3>🌼 Flores</h3>
+                <p>Son pequeñas, de color blanco y tienen cinco pétalos.
+                Se agrupan en pequeñas inflorescencias.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://www.fruitiers-rares.info/articlesA-135a140/Crataegus-mexicana-feuillage-1.JPG" alt="Hojas del tejocote">
+            <div class="card-content">
+                <h3>🍃 Hojas</h3>
+                <p>Son verdes, sencillas y tienen bordes aserrados.
+                Su forma puede ser ovalada o elíptica.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://veliyathgarden.com/cdn/shop/products/3b670f5af35ecb49f1c6b38d5bd060188dcb1f95_960px_1946x.jpg?v=1661853333" alt="Árbol de tejocote">
+            <div class="card-content">
+                <h3>🌳 Árbol</h3>
+                <p>Puede alcanzar de 4 a 10 metros de altura.
+                Tiene ramas resistentes, algunas con espinas,
+                y una copa frondosa.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dato">
+        <h3>📋 Características generales</h3>
+        <p><strong>Tipo:</strong> Árbol frutal.</p>
+        <p><strong>Altura:</strong> De 4 a 10 metros aproximadamente.</p>
+        <p><strong>Color del fruto:</strong> Amarillo a anaranjado.</p>
+        <p><strong>Floración:</strong> Generalmente entre invierno y primavera, según la región.</p>
+        <p><strong>Fructificación:</strong> Principalmente de octubre a diciembre.</p>
+        <p><strong>Vida:</strong> Puede vivir varias décadas en condiciones adecuadas.</p>
+    </div>
+</section>
+
+<!-- TAXONOMÍA -->
+
+<section id="taxonomia">
+    <h2 class="titulo">🔬 Taxonomía del tejocote</h2>
+
+    <div class="taxonomia">
+        <p><strong>Reino:</strong> Plantae</p>
+        <p><strong>División:</strong> Tracheophyta</p>
+        <p><strong>Clase:</strong> Magnoliopsida</p>
+        <p><strong>Orden:</strong> Rosales</p>
+        <p><strong>Familia:</strong> Rosaceae</p>
+        <p><strong>Género:</strong> Crataegus</p>
+        <p><strong>Especie:</strong> Crataegus mexicana</p>
+        <p><strong>Nombre común:</strong> Tejocote</p>
+    </div>
+</section>
+
+<!-- HÁBITAT -->
+
+<section class="descripcion">
+    <h2 class="titulo">🏞️ Hábitat y distribución</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-content">
+                <h3>🌎 ¿Dónde crece?</h3>
+                <p>Es una especie nativa de México. Se encuentra
+                principalmente en regiones del centro y sur del país,
+                así como en zonas de Centroamérica.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>⛰️ Clima</h3>
+                <p>Se desarrolla principalmente en climas templados,
+                con condiciones frescas y temporadas de lluvia.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🌲 Vegetación</h3>
+                <p>Puede crecer en bosques de pino, encino y
+                bosques mixtos, además de terrenos cultivados.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- USOS -->
+
+<section class="usos" id="usos">
+    <h2 class="titulo">🌿 Usos medicinales tradicionales y ornamentales</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://www.treesandshrubsonline.org/site/assets/files/5091/crataegus-mexicana.jpg" alt="Tejocotes en el árbol">
+            <div class="card-content">
+                <h3>🌱 Herbolaria tradicional</h3>
+                <p>En algunas comunidades se han utilizado
+                tradicionalmente distintas partes del tejocote
+                en preparaciones caseras relacionadas con
+                molestias como la tos y el resfriado.</p>
+                <p>Estos usos pertenecen a la medicina tradicional
+                y no significan que su eficacia esté comprobada
+                para tratar enfermedades.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://veliyathgarden.com/cdn/shop/products/3b670f5af35ecb49f1c6b38d5bd060188dcb1f95_960px_1946x.jpg?v=1661853333" alt="Árbol de tejocote ornamental">
+            <div class="card-content">
+                <h3>🌳 Uso ornamental</h3>
+                <p>Se puede plantar en jardines, huertos y espacios
+                verdes por su follaje, sus flores blancas y sus
+                frutos coloridos. También puede contribuir
+                al refugio y alimento de la fauna.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://www.vloet-permafruit.com/web/image/product.template/288/image_1920?unique=8e7b9b4" alt="Fruta de tejocote">
+            <div class="card-content">
+                <h3>🥣 Uso alimenticio</h3>
+                <p>Sus frutos se aprovechan en la elaboración
+                de ponche, mermeladas, conservas, jaleas
+                y dulces tradicionales mexicanos.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dato">
+        <strong>⚠️ Importante:</strong>
+        La información herbolaria es educativa. No se debe
+        preparar ni consumir un producto medicinal casero
+        sin orientación de un profesional de salud.
+    </div>
+</section>
+
+<!-- TÓNICO BOTÁNICO -->
+
+<section class="tónico" id="tonico">
+    <h2 class="titulo" style="color:white">
+        🌿 Presentación del tónico botánico
+    </h2>
+
+    <p style="margin-bottom:30px">
+        Una propuesta de presentación inspirada en las
+        propiedades botánicas y la tradición del tejocote.
+    </p>
+
+    <div class="producto">
+
+        <img src="https://www.treesandshrubsonline.org/site/assets/files/5091/crataegus-mexicana.jpg"
+             alt="Frutos naturales de tejocote">
+
+        <div class="etiqueta">
+            <small>RAÍCES DE MÉXICO PRESENTA</small>
+            <h3>🍊 TÓNICO BOTÁNICO</h3>
+            <h2 style="color:#d77a20">TEJOCOTE</h2>
+
+            <p><strong>Nombre botánico:</strong></p>
+            <p><i>Crataegus mexicana</i></p>
+
+            <hr style="margin:15px 0">
+
+            <p><strong>Inspiración:</strong> Tradición herbolaria mexicana.</p>
+            <p><strong>Presentación:</strong> Envase demostrativo.</p>
+            <p><strong>Identidad:</strong> Natural, tradicional y botánica.</p>
+
+            <p style="margin-top:15px;color:#a75c1a">
+                "La naturaleza guarda historias
+                que pasan de generación en generación".
+            </p>
+        </div>
+
+    </div>
+
+    <p style="margin-top:25px">
+        Este diseño representa un prototipo escolar de exhibición.
+        No es un producto medicinal ni está destinado al consumo.
+    </p>
+</section>
+
+<!-- SABÍAS QUÉ -->
+
+<section class="sabias">
+    <h2 class="titulo">💡 ¿Sabías qué?</h2>
+
+    <div class="dato">
+        <h2 class="animado">🍊 ¡Un fruto lleno de tradición!</h2>
+        <p>
+            El tejocote es uno de los ingredientes más
+            representativos del ponche navideño mexicano.
+            También se utiliza para rellenar las tradicionales
+            piñatas de las posadas.
+        </p>
+        <p style="margin-top:15px">
+            Su nombre proviene del náhuatl y está relacionado
+            con la idea de un fruto duro o agrio.
+        </p>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+
+<section>
+    <h2 class="titulo">📸 Galería fotográfica</h2>
+
+    <div class="grid galeria">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Crataegus_mexicana_1DS-II_3-0318.jpg/960px-Crataegus_mexicana_1DS-II_3-0318.jpg" alt="Frutos de tejocote">
+        <img src="https://kyw-public-weed-images.s3.amazonaws.com/2022/4/11853_Crataegus%20mexicana_14.jpg" alt="Flores blancas de tejocote">
+        <img src="https://www.fruitiers-rares.info/articlesA-135a140/Crataegus-mexicana-feuillage-1.JPG" alt="Follaje del tejocote">
+        <img src="https://www.vloet-permafruit.com/web/image/product.template/288/image_1920?unique=8e7b9b4" alt="Racimo de tejocotes">
+    </div>
+</section>
+
+<!-- CONCLUSIÓN -->
+
+<section class="descripcion">
+    <h2 class="titulo">🌻 Conclusión</h2>
+
+    <p class="intro">
+        El tejocote es mucho más que una fruta de temporada.
+        Es una planta importante para la cultura mexicana por
+        sus usos alimenticios, ornamentales y tradicionales.
+        Conocer sus características nos ayuda a valorar
+        nuestra biodiversidad y conservar los conocimientos
+        que forman parte de nuestras raíces.
+    </p>
+</section>
+
+<!-- FUENTES -->
+
+<section>
+    <h2 class="titulo">📚 Fuentes de información</h2>
+
+    <div class="taxonomia">
+        <p><a href="https://www.gob.mx/snics/acciones-y-programas/tejocote-crataegus-spp" target="_blank">SNICS – Tejocote y sus características.</a></p>
+
+        <p><a href="https://www.biodiversidad.gob.mx/" target="_blank">CONABIO – Biodiversidad de México.</a></p>
+
+        <p><a href="https://plantasvasculares.fciencias.unam.mx/ArbolesArbustosFCiencias/Angiospermas/crataegus_mexicana.html" target="_blank">UNAM – Árboles y arbustos: Crataegus mexicana.</a></p>
+
+        <p><a href="https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/docpub/sedema/Catalogo%20Especies%20Nativas%202021%2013.10.2021.pdf" target="_blank">SEDEMA – Catálogo de especies nativas.</a></p>
+
+        <p><a href="https://enciclovida.mx/especies/166836" target="_blank">Enciclovida – Tejocote.</a></p>
+    </div>
+</section>
+
+<footer>
+    <h2>🌿 RAÍCES DE MÉXICO 🌿</h2>
+    <p>Conociendo, valorando y conservando nuestras plantas.</p>
+    <p>Proyecto educativo de herbolaria botánica.</p>
+    <p>© 2026 - El maravilloso mundo del tejocote.</p>
+</footer>
+
+<script>
+// Animación de aparición al desplazarse
+const elementos = document.querySelectorAll('.card, .dato, .taxonomia');
+
+const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+            entrada.target.style.animation = 'aparecer 0.9s ease';
+            observador.unobserve(entrada.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+elementos.forEach(elemento => observador.observe(elemento));
+</script>
+
+</body>
+</html>
